@@ -1,8 +1,49 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e141b"><title>DrSax AI Home</title><link rel="stylesheet" href="/drsax-ui.css"><style>
-body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px;background:radial-gradient(ellipse at 50% 40%,#202a35 0%,#0e141b 68%)}
-main{width:min(580px,100%);padding:0;margin:0}
-.landing-logo.brand{width:100%;display:block}
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e141b">
+<meta name="description" content="DrSax — fotografia, motociclismo, tecnologia, musica e progetti personali.">
+<title>DrSax</title>
+<link rel="stylesheet" href="/drsax-ui.css">
+<style>
+body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(16px,4vw,48px);background:radial-gradient(ellipse at 50% 30%,#202a35 0%,#0e141b 72%)}
+main.landing{width:min(720px,100%);padding:0;margin:0}
+.landing-logo.brand{width:min(580px,100%);display:block;margin:0 auto clamp(28px,6vw,56px)}
 .landing-logo svg{width:100%;height:auto}
-.landing-logo:focus-visible{outline-offset:12px;border-radius:8px}
-</style></head><body><main><a class="landing-logo brand" href="/dashboard.html" aria-label="DrSax AI Home — apri catalogo dei servizi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="245 90 750 100" role="img" aria-labelledby="logo-title"><title id="logo-title">DrSax AI Home</title><path fill="#66686c" fill-rule="evenodd" d="M936,128 928,143 928,157 932,167 940,175 952,180 982,179 982,168 950,166 943,157 989,155 990,142 985,131 979,125 967,120 951,120ZM943,141 951,133 965,132 973,138 975,143 944,144ZM840,127 839,178 841,180 851,180 853,178 853,137 859,133 867,133 873,139 873,177 875,180 886,180 888,178 888,138 895,133 902,133 908,138 909,179 923,179 923,134 921,129 915,123 907,120 893,120 881,126 870,120 856,120ZM796,120 785,125 777,133 773,143 773,157 777,167 786,176 800,181 812,180 822,175 831,165 834,158 833,139 830,133 822,125 810,120ZM800,133 807,133 813,136 820,147 820,153 817,160 808,167 799,167 795,165 789,159 787,154 789,141 795,135ZM367,120 346,120 339,123 333,129 331,134 330,177 332,180 345,179 346,139 353,133 366,133ZM499,118 499,123 516,145 517,149 502,169 497,179 513,179 527,161 541,180 555,180 557,178 536,147 556,120 554,118 541,118 526,135 513,118ZM447,118 445,121 445,128 447,131 473,131 479,136 479,140 476,142 454,142 447,145 441,151 439,157 439,165 442,172 447,177 454,180 473,181 490,178 494,174 494,133 492,128 483,120 476,118ZM454,158 461,153 478,153 480,155 480,165 478,168 460,168 455,165ZM700,98 699,178 701,180 714,179 715,146 717,144 751,144 753,146 753,178 755,180 768,179 768,99 753,99 753,129 751,131 717,131 715,129 715,100 713,98ZM659,98 658,178 660,180 672,180 673,99ZM606,99 599,109 572,175 572,179 587,179 592,165 596,161 630,161 640,180 653,180 654,176 623,102 613,97ZM613,116 625,143 625,148 600,147 609,121ZM389,97 381,101 373,112 372,125 375,133 382,140 391,144 409,144 415,146 419,150 420,156 419,159 411,165 374,165 373,179 413,180 427,174 434,165 436,150 433,141 421,131 414,129 395,129 391,127 388,123 388,117 395,111 432,111 434,109 434,99 431,96ZM250,97 250,179 288,180 297,178 309,172 320,160 324,152 326,140 325,127 316,110 306,102 293,97ZM267,112 290,112 297,115 306,124 309,132 309,144 306,152 297,161 287,165 267,165 265,163 265,114Z"/><path fill="#85878a" fill-rule="evenodd" d="M659,98 658,178 660,180 672,180 673,99ZM606,99 599,109 572,175 572,179 587,179 592,165 596,161 630,161 640,180 653,180 654,176 623,102 613,97ZM613,116 625,143 625,148 600,147 609,121Z"/></svg></a></main></body></html>
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{min-width:0;min-height:88px;display:flex;align-items:center;gap:14px;padding:17px 19px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#222e3a,#161f29);color:var(--text);position:relative}
+.tile>svg{width:26px;height:26px;flex:none;color:var(--brand)}
+.tile-label{display:flex;flex-direction:column;min-width:0;flex:1}
+.tile strong{font-weight:600;font-size:17px;line-height:1.3}
+.tile small{font-size:12px;line-height:1.4;color:var(--muted);margin-top:3px}
+.tile.active{border-color:#718396;transition:border-color .18s,background .18s}
+.tile.active:hover{border-color:var(--accent);background:#263544}
+.arrow{font-size:24px;color:var(--accent)}
+.tile.pending{opacity:.83;cursor:default}
+.status{position:absolute;top:7px;right:10px;font-size:9px;color:var(--muted);line-height:1.2}
+.tile.wide{grid-column:1/-1}
+.landing-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;font-size:11px;color:var(--muted);margin-top:28px}
+.landing-footer a:hover{text-decoration:underline}
+@media(max-width:520px){.tile{padding:23px 12px 12px;min-height:94px;gap:9px;align-items:center}.tile>svg{width:21px;height:21px}.tile strong{font-size:15px}.tile small{font-size:11px}.section-grid{gap:9px}}
+@media(max-width:360px){.section-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<main class="landing">
+<header class="landing-logo brand" aria-label="DrSax"><svg xmlns="http://www.w3.org/2000/svg" viewBox="245 90 750 100" role="img" aria-labelledby="logo-title"><title id="logo-title">DrSax AI Home</title><path fill="#66686c" fill-rule="evenodd" d="M936,128 928,143 928,157 932,167 940,175 952,180 982,179 982,168 950,166 943,157 989,155 990,142 985,131 979,125 967,120 951,120ZM943,141 951,133 965,132 973,138 975,143 944,144ZM840,127 839,178 841,180 851,180 853,178 853,137 859,133 867,133 873,139 873,177 875,180 886,180 888,178 888,138 895,133 902,133 908,138 909,179 923,179 923,134 921,129 915,123 907,120 893,120 881,126 870,120 856,120ZM796,120 785,125 777,133 773,143 773,157 777,167 786,176 800,181 812,180 822,175 831,165 834,158 833,139 830,133 822,125 810,120ZM800,133 807,133 813,136 820,147 820,153 817,160 808,167 799,167 795,165 789,159 787,154 789,141 795,135ZM367,120 346,120 339,123 333,129 331,134 330,177 332,180 345,179 346,139 353,133 366,133ZM499,118 499,123 516,145 517,149 502,169 497,179 513,179 527,161 541,180 555,180 557,178 536,147 556,120 554,118 541,118 526,135 513,118ZM447,118 445,121 445,128 447,131 473,131 479,136 479,140 476,142 454,142 447,145 441,151 439,157 439,165 442,172 447,177 454,180 473,181 490,178 494,174 494,133 492,128 483,120 476,118ZM454,158 461,153 478,153 480,155 480,165 478,168 460,168 455,165ZM700,98 699,178 701,180 714,179 715,146 717,144 751,144 753,146 753,178 755,180 768,179 768,99 753,99 753,129 751,131 717,131 715,129 715,100 713,98ZM659,98 658,178 660,180 672,180 673,99ZM606,99 599,109 572,175 572,179 587,179 592,165 596,161 630,161 640,180 653,180 654,176 623,102 613,97ZM613,116 625,143 625,148 600,147 609,121ZM389,97 381,101 373,112 372,125 375,133 382,140 391,144 409,144 415,146 419,150 420,156 419,159 411,165 374,165 373,179 413,180 427,174 434,165 436,150 433,141 421,131 414,129 395,129 391,127 388,123 388,117 395,111 432,111 434,109 434,99 431,96ZM250,97 250,179 288,180 297,178 309,172 320,160 324,152 326,140 325,127 316,110 306,102 293,97ZM267,112 290,112 297,115 306,124 309,132 309,144 306,152 297,161 287,165 267,165 265,163 265,114Z"/><path fill="#85878a" fill-rule="evenodd" d="M659,98 658,178 660,180 672,180 673,99ZM606,99 599,109 572,175 572,179 587,179 592,165 596,161 630,161 640,180 653,180 654,176 623,102 613,97ZM613,116 625,143 625,148 600,147 609,121Z"/></svg></header>
+<section class="section-grid" aria-label="Sezioni DrSax">
+<a class="tile active" href="https://portal.drsax.it/local/drsax-portal/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="tile-label"><strong>AI Home</strong><small>Area riservata</small></span><span class="arrow" aria-hidden="true">›</span></a>
+<div class="tile pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="tile-label"><strong>Instagram</strong><small>Collegamento in preparazione</small></span><span class="status">In preparazione</span></div>
+<div class="tile pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span class="tile-label"><strong>Photography</strong><small>Portfolio</small></span><span class="status">In preparazione</span></div>
+<div class="tile pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 4-8h5l5 8M9 9 6 6h3m5 3 2-4h3m-7 12H5"/></svg><span class="tile-label"><strong>Motorcycle</strong><small>Viaggi e itinerari</small></span><span class="status">In preparazione</span></div>
+<div class="tile pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 8-4 4 4 4m6-8 4 4-4 4m-2-10-2 12"/></svg><span class="tile-label"><strong>Projects</strong><small>Tecnologia e sviluppo</small></span><span class="status">In preparazione</span></div>
+<div class="tile pending" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg><span class="tile-label"><strong>Music &amp; Art</strong><small>Progetti creativi</small></span><span class="status">In preparazione</span></div>
+<div class="tile pending wide" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="tile-label"><strong>Blog</strong><small>Coming soon</small></span><span class="status">In preparazione</span></div>
+</section>
+<footer class="landing-footer"><span>© DrSax 2026</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></footer>
+</main>
+</body>
+</html>
