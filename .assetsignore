@@ -1,0 +1,6 @@
+# Explicit public asset allowlist. The service catalog belongs in the existing authenticated portal.
+*
+!/index.html
+!/privacy.html
+!/terms.html
+!/drsax-ui.css
