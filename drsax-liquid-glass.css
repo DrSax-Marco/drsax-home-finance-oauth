@@ -1,0 +1,18 @@
+/* DrSax Liquid Glass 5.0 RC1 — opt-in overlay */
+:root[data-drsax-theme]{--radius:24px;--gap:16px;--text:#f4f7fc;--muted:#c0ccdb;--line:#ffffff35;--accent:#a8d7ff;--bg:#101d31;--panel:#30435b;--glow:#344e70;--glass:#30435be8;color-scheme:dark}
+:root[data-drsax-theme="silver"]{color-scheme:light;--bg:#dce6ef;--panel:#f6f9fc;--glass:#f6f9fce8;--glow:#c4d9ed;--text:#243140;--muted:#46596d;--line:#8396aa;--accent:#175c9e}
+:root[data-drsax-theme="obsidian"]{--bg:#08090c;--panel:#24262c;--glass:#24262ce8;--glow:#30333c;--accent:#c5d0df}
+:root[data-drsax-theme="aurora"]{--bg:#332c51;--panel:#565173;--glass:#565173e8;--glow:#514471;--accent:#e0d4ff}
+[data-drsax-theme] body{background:radial-gradient(ellipse at 85% 0%,var(--glow),transparent 65%),var(--bg)}
+[data-drsax-theme] :is(.card,.portal,.prose,.note,.topbar,.widget-inner,.icon){background:var(--panel);border-color:var(--line);color:var(--text)}
+[data-drsax-theme] :is(.hero h1,.prose p,.chevron,.badge){color:var(--text)}
+[data-drsax-theme] :is(.prose a,.widget svg){color:var(--accent)}
+[data-drsax-theme] .card:after{display:none}
+[data-drsax-theme] .brand path{fill:var(--text)}
+[data-drsax-theme] .nav a[aria-current=page],[data-drsax-theme] .nav a:hover{background:var(--panel);outline:1px solid var(--line)}
+[data-drsax-theme] .badge{background:var(--panel);border-color:var(--line)}
+@supports(backdrop-filter:blur(8px)){[data-drsax-theme] :is(.card,.portal,.topbar){background:var(--glass);backdrop-filter:blur(8px)}}
+.drsax-theme-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--text)}
+.drsax-theme-picker select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;max-width:100%}
+.drsax-theme-picker select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-transparency:reduce){[data-drsax-theme] :is(.card,.portal,.topbar){backdrop-filter:none;background:var(--panel)}}

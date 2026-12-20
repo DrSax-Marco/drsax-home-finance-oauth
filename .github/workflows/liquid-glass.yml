@@ -1,0 +1,14 @@
+name: Liquid Glass RC1 checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check drsax-theme.js
+      - run: node --test tests/theme.test.cjs
